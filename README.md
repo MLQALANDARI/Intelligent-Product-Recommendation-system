@@ -1,40 +1,50 @@
-# Online Retail Data Analysis
+
+# Intelligent Product Recommendation System
 
 ## Project Overview
-This project uses Python and Pandas to inspect and perform initial cleaning on an online retail transactions dataset.
 
-The work completed so far includes dataset inspection, missing-value analysis, duplicate detection and removal, inspection of unusual quantity and unit-price values, cancelled-invoice identification, and transaction-date inspection.
+This project aims to build an Intelligent Product Recommendation System using Python, Pandas, and Machine Learning techniques.
+
+The project uses the Online Retail dataset to analyze customer purchasing behavior and develop a recommendation system based on customer-product interactions.
+
+The current development phase focuses on data inspection, cleaning, preprocessing, and customer spending analysis.
 
 ## Dataset
-The original dataset has 541,909 rows and 8 columns.
 
-Place the Excel file at:
+This project uses the [Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail) from the UCI Machine Learning Repository.
+
+Original dataset:
+- Rows: 541,909
+- Columns: 8
+
+Place the Excel file locally at:
 
 `data/online+retail/Online Retail.xlsx`
 
-The dataset is not included in this repository. Add it locally before running the project.
+**Important:** The original dataset is not included in this GitHub repository.
 
 ## Project Structure
 
 ```text
-online_retail_github_project/
-├── data/
-│   └── online+retail/
-├── models/
+Intelligent-Product-Recommendation-system/
+│
 ├── src/
 │   ├── __init__.py
 │   └── data_inspection.py
-├── tests/
+│
 ├── main.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
+The dataset is stored locally in the `data/` directory and excluded from GitHub.
+
 ## Requirements
+
 - Python
-- pandas
-- openpyxl
+- Pandas
+- OpenPyXL
 
 Install dependencies:
 
@@ -42,32 +52,49 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Run
+## Run the Project
 
-From the project root:
+From the project root directory:
 
 ```bash
 python main.py
 ```
 
-Or run the inspection module directly:
-
-```bash
-python src/data_inspection.py
-```
-
 ## Current Progress
+
+### Data Inspection and Preprocessing
+
 - [x] Load the Excel dataset
 - [x] Inspect dataset shape and columns
 - [x] Inspect data types
-- [x] Count missing values and calculate percentages
-- [x] Remove rows with missing `CustomerID`
+- [x] Analyze missing values
+- [x] Remove rows with missing CustomerID
 - [x] Detect and remove duplicate rows
-- [x] Inspect `Quantity <= 0`
-- [x] Inspect `UnitPrice <= 0`
-- [x] Identify cancelled invoices
-- [x] Inspect the first and last transaction dates
-- [ ] Continue data cleaning and exploratory data analysis
+- [x] Inspect invalid Quantity values
+- [x] Inspect invalid UnitPrice values
+- [x] Identify cancelled transactions
+- [x] Remove cancelled transactions
+- [x] Filter invalid quantity and unit-price values
+- [x] Inspect transaction dates
+- [x] Calculate TotalPrice for each transaction
+- [x] Calculate total spending for each customer
+
+### Recommendation System Development
+
+- [ ] Create customer-product matrix
+- [ ] Calculate customer similarities
+- [ ] Develop product recommendation algorithm
+- [ ] Generate product recommendations
+- [ ] Evaluate recommendation performance
+
+## Technologies
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Machine Learning
 
 ## Important Note
-At this stage, rows with non-positive `Quantity` or `UnitPrice` are inspected but not removed. Their treatment will be decided in a later analysis step.
+
+This project is under active development. The recommendation algorithm and evaluation components will be implemented in upcoming development stages.
