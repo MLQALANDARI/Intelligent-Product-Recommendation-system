@@ -8,7 +8,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = PROJECT_ROOT / "data" / "online+retail" / "Online Retail.xlsx"
 
 
-
 def load_dataset(file_path: Path = DATA_FILE) -> pd.DataFrame:
     """Load the Excel dataset."""
     if not file_path.exists():
@@ -91,7 +90,7 @@ def inspect_cancelled_transactions(clean_df: pd.DataFrame) -> None:
 
     cancelled_invoices = cancelled_transactions["InvoiceNo"].dropna().unique()
     print("Cancelled invoices:", cancelled_invoices)
-
+    
 
 def inspect_transaction_dates(clean_df: pd.DataFrame) -> None:
     """Display the first and last transaction dates."""
@@ -173,6 +172,7 @@ def calculate_customer_spending(df):
     print(customer_spending.head())
 
     return customer_spending
+
 
 
 def main() -> None:
