@@ -8,6 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = PROJECT_ROOT / "data" / "online+retail" / "Online Retail.xlsx"
 
 
+
 def load_dataset(file_path: Path = DATA_FILE) -> pd.DataFrame:
     """Load the Excel dataset."""
     if not file_path.exists():
@@ -101,17 +102,114 @@ def inspect_transaction_dates(clean_df: pd.DataFrame) -> None:
     print("Last transaction:", dates.max())
 
 
+
+def filter_cancelled_transactions(clean_df):
+    """
+    Remove cancelled transactions from the dataset.
+    """
+
+    cancelled_mask = (
+        clean_df["InvoiceNo"]
+        .astype(str)
+        .str.startswith("C")
+    )
+
+    filtered_df = clean_df[~cancelled_mask].copy()
+
+    print("\n--- Cancelled Transactions Filtering ---")
+    print("Rows before filtering:", len(clean_df))
+    print("Rows after filtering:", len(filtered_df))
+    print("Removed rows:", len(clean_df) - len(filtered_df))
+
+    return filtered_df
+
+def filter_invalid_values(df):
+    """
+    Keep transactions with positive quantity and unit price.
+    """
+
+    filtered_df = df[
+        (df["Quantity"] > 0) &
+        (df["UnitPrice"] > 0)
+    ].copy()
+
+    print("\n--- Invalid Values Filtering ---")
+    print("Rows before filtering:", len(df))
+    print("Rows after filtering:", len(filtered_df))
+    print("Removed rows:", len(df) - len(filtered_df))
+    return filtered_df
+
+def calculate_total_price(df):
+    """
+    Calculate the total price for each transaction.
+    """
+
+    df = df.copy()
+
+    df["TotalPrice"] = df["Quantity"] * df["UnitPrice"]
+
+    print("\n--- TOTAL PRICE CALCULATION ---")
+    print(df[["Quantity", "UnitPrice", "TotalPrice"]].head())
+
+    return df
+
+def calculate_customer_spending(df):
+    """
+    Calculate the total spending for each customer.
+    """
+
+    customer_spending = (
+        df.groupby("CustomerID")["TotalPrice"]
+        .sum()
+        .reset_index()
+    )
+
+    customer_spending.rename(
+        columns={"TotalPrice": "TotalSpending"},
+        inplace=True
+    )
+
+    print("\n--- CUSTOMER SPENDING ---")
+    print(customer_spending.head())
+
+    return customer_spending
+
+
 def main() -> None:
+    # Step 1: Load dataset
     df = load_dataset()
 
+    # Step 2: Inspect original dataset
     inspect_dataset(df)
 
+    # Step 3: Initial cleaning
     clean_df = clean_initial_data(df)
 
+    # Step 4: Inspect unusual values
     inspect_invalid_values(clean_df)
+
+    # Step 5: Inspect cancelled transactions
     inspect_cancelled_transactions(clean_df)
+
+    # Step 6: Inspect transaction dates
     inspect_transaction_dates(clean_df)
+
+    # Step 7: Remove cancelled transactions
+    filtered_df = filter_cancelled_transactions(clean_df)
+
+    # Step 8: Remove invalid values
+    filtered_df = filter_invalid_values(filtered_df)
+    
+    filtered_df = calculate_total_price(filtered_df)
+    
+    customer_spending = calculate_customer_spending(filtered_df)
+
+    print("\n=== FINAL DATASET ===")
+    print("Final dataset shape:", filtered_df.shape)
 
 
 if __name__ == "__main__":
     main()
+
+
+
