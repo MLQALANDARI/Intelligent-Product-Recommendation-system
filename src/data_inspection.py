@@ -2,10 +2,11 @@
 
 from pathlib import Path
 import pandas as pd
-
+from sklearn.metrics.pairwise import cosine_similarity
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = PROJECT_ROOT / "data" / "online+retail" / "Online Retail.xlsx"
+
 
 
 def load_dataset(file_path: Path = DATA_FILE) -> pd.DataFrame:
@@ -90,7 +91,7 @@ def inspect_cancelled_transactions(clean_df: pd.DataFrame) -> None:
 
     cancelled_invoices = cancelled_transactions["InvoiceNo"].dropna().unique()
     print("Cancelled invoices:", cancelled_invoices)
-    
+
 
 def inspect_transaction_dates(clean_df: pd.DataFrame) -> None:
     """Display the first and last transaction dates."""
@@ -173,6 +174,63 @@ def calculate_customer_spending(df):
 
     return customer_spending
 
+def get_top_customers(customer_spending):
+    top_customers = (customer_spending.sort_values
+                    (by="TotalSpending", ascending = False)
+                    .head(10)
+                    .reset_index(drop=True))
+    print("\n--- TOP 10 CUSTOMERS ---")
+    print(top_customers)
+    return top_customers
+
+def create_customer_product_matrix(df):
+    customer_product_matrix = df.pivot_table(
+        index = "CustomerID",
+        columns = "StockCode",
+        values = "Quantity",
+        aggfunc = "sum",
+        fill_value = 0
+    )
+    print("\n --- CUSTOMER PRODUCT MATRIX --- ")
+    print(customer_product_matrix.shape)
+    print(customer_product_matrix.head())
+    return customer_product_matrix
+
+def calculate_customer_similarity(customer_product_matrix):
+    similarity_matrix = cosine_similarity(customer_product_matrix)
+    print("\n --- CUSTOMER SIMILARITY MATRIX --- ")
+    print(similarity_matrix.shape)
+    print(similarity_matrix[:5,:5])
+    return similarity_matrix
+
+def get_similar_customers(
+    customer_product_matrix,
+    similarity_matrix,
+    customer_id,
+    n=5
+):
+    customer_index = customer_product_matrix.index.get_loc(customer_id)
+
+    similarity_scores = similarity_matrix[customer_index]
+
+    similar_indices = similarity_scores.argsort()[::-1]
+
+    similar_indices = [
+        index for index in similar_indices
+        if index != customer_index
+    ][:n]
+
+    similar_customers = pd.DataFrame({
+        "CustomerID": customer_product_matrix.index[similar_indices],
+        "Similarity": similarity_scores[similar_indices]
+    })
+
+    print("\n--- SIMILAR CUSTOMERS ---")
+    print(similar_customers)
+
+    return similar_customers
+
+
 
 
 def main() -> None:
@@ -202,7 +260,15 @@ def main() -> None:
     
     filtered_df = calculate_total_price(filtered_df)
     
+    customer_product_matrix = create_customer_product_matrix(filtered_df)
+    
+    similarity_matrix = calculate_customer_similarity(customer_product_matrix)
+    
+    similarity_customers = get_similar_customers(customer_product_matrix, similarity_matrix, customer_id=12346, n=5)
+    
     customer_spending = calculate_customer_spending(filtered_df)
+    
+    top_customers = get_top_customers(customer_spending)
 
     print("\n=== FINAL DATASET ===")
     print("Final dataset shape:", filtered_df.shape)
