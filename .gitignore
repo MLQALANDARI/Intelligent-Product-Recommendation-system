@@ -1,9 +1,20 @@
+
+# Dataset
 data/
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Virtual environments
 .venv/
 venv/
-.vscode/
+
+# Jupyter
 .ipynb_checkpoints/
-.DS_Store
-Thumbs.db
+
+# VS Code
+.vscode/
+
+# Log files
+*.log
