@@ -1,32 +1,60 @@
-
 # Intelligent Product Recommendation System
+
+A Python-based recommendation system that uses **Customer-Based Collaborative Filtering** to recommend products based on customer purchasing behavior.
 
 ## Project Overview
 
-This project aims to build an Intelligent Product Recommendation System using Python, Pandas, and Machine Learning techniques.
+This project analyzes the Online Retail dataset and builds a product recommendation system using customer purchase history.
 
-The project uses the Online Retail dataset to analyze customer purchasing behavior and develop a recommendation system based on customer-product interactions.
+It identifies customers with similar purchasing patterns and recommends products that similar customers have purchased but the target customer has not.
 
-The current development phase focuses on data inspection, cleaning, preprocessing, and customer spending analysis.
+## Objectives
+
+- Explore and understand retail transaction data.
+- Clean and preprocess the dataset.
+- Analyze customer purchasing behavior.
+- Build a Customer-Product Matrix.
+- Calculate customer similarity using Cosine Similarity.
+- Identify similar customers.
+- Recommend products based on similar customers' purchases.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- OpenPyXL
 
 ## Dataset
 
-This project uses the [Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail) from the UCI Machine Learning Repository.
+The project uses the **Online Retail Dataset** from the UCI Machine Learning Repository.
 
-Original dataset:
-- Rows: 541,909
-- Columns: 8
+The dataset contains retail transactions, including:
 
-Place the Excel file locally at:
+- Invoice Number
+- Stock Code
+- Product Description
+- Quantity
+- Invoice Date
+- Unit Price
+- Customer ID
+- Country
 
-`data/online+retail/Online Retail.xlsx`
+**Note:** The dataset is not included in this repository. Place the downloaded Excel file in the following directory:
 
-**Important:** The original dataset is not included in this GitHub repository.
+```text
+data/online+retail/Online Retail.xlsx
+```
 
 ## Project Structure
 
 ```text
 Intelligent-Product-Recommendation-system/
+│
+├── data/
+│   └── online+retail/
+│       └── Online Retail.xlsx
 │
 ├── src/
 │   ├── __init__.py
@@ -38,15 +66,48 @@ Intelligent-Product-Recommendation-system/
 └── README.md
 ```
 
-The dataset is stored locally in the `data/` directory and excluded from GitHub.
+## Project Workflow
 
-## Requirements
+1. Load the dataset.
+2. Inspect the data structure and quality.
+3. Handle missing values and duplicate records.
+4. Remove cancelled transactions.
+5. Filter invalid quantities and prices.
+6. Calculate total transaction values.
+7. Analyze customer spending.
+8. Create a Customer-Product Matrix.
+9. Calculate Cosine Similarity between customers.
+10. Find the most similar customers.
+11. Generate product recommendations.
 
-- Python
-- Pandas
-- OpenPyXL
+## Recommendation Method
 
-Install dependencies:
+This project uses **Customer-Based Collaborative Filtering**.
+
+The system:
+
+1. Compares customers based on their purchase history.
+2. Measures similarity using Cosine Similarity.
+3. Finds customers with similar purchasing patterns.
+4. Identifies products purchased by similar customers.
+5. Excludes products already purchased by the target customer.
+6. Ranks recommended products using a similarity-weighted score.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/MLQALANDARI/Intelligent-Product-Recommendation-system.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Intelligent-Product-Recommendation-system
+```
+
+Install the required libraries:
 
 ```bash
 pip install -r requirements.txt
@@ -54,7 +115,7 @@ pip install -r requirements.txt
 
 ## Run the Project
 
-From the project root directory:
+After placing the dataset in the correct directory, run:
 
 ```bash
 python main.py
@@ -62,39 +123,23 @@ python main.py
 
 ## Current Progress
 
-### Data Inspection and Preprocessing
+- [x] Data loading and inspection
+- [x] Data cleaning
+- [x] Transaction filtering
+- [x] Customer spending analysis
+- [x] Customer-Product Matrix
+- [x] Customer similarity calculation
+- [x] Similar customer identification
+- [x] Initial product recommendation function
+- [ ] Testing and evaluating recommendations
+- [ ] Further improvements
 
-- [x] Load the Excel dataset
-- [x] Inspect dataset shape and columns
-- [x] Inspect data types
-- [x] Analyze missing values
-- [x] Remove rows with missing CustomerID
-- [x] Detect and remove duplicate rows
-- [x] Inspect invalid Quantity values
-- [x] Inspect invalid UnitPrice values
-- [x] Identify cancelled transactions
-- [x] Remove cancelled transactions
-- [x] Filter invalid quantity and unit-price values
-- [x] Inspect transaction dates
-- [x] Calculate TotalPrice for each transaction
-- [x] Calculate total spending for each customer
+## Author
 
-### Recommendation System Development
+**Mohammad Jafar Qalandari**
 
-- [ ] Create customer-product matrix
-- [ ] Calculate customer similarities
-- [ ] Develop product recommendation algorithm
-- [ ] Generate product recommendations
-- [ ] Evaluate recommendation performance
+GitHub: [@MLQALANDARI](https://github.com/MLQALANDARI)
 
-## Technologies
+---
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Machine Learning
-
-## Important Note
-
-This project is under active development. The recommendation algorithm and evaluation components will be implemented in upcoming development stages.
+*This project is part of my journey in learning Machine Learning and building practical AI projects.*
