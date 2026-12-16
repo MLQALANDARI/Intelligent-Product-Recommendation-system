@@ -1,3 +1,4 @@
 pandas
 openpyxl
-Scikit-learn
+scikit-learn
+pytest
