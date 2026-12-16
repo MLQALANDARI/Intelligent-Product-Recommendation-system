@@ -1,7 +1,5 @@
-"""Main entry point for the Online Retail project."""
-
-from src.data_inspection import main as run_data_inspection
-
+"""Run the Intelligent Product Recommendation System."""
+from src.data_inspection import run_pipeline
 
 if __name__ == "__main__":
-    run_data_inspection()
+    run_pipeline()
